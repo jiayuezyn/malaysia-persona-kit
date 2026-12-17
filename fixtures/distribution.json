@@ -1,0 +1,4 @@
+{
+  "state": {"Selangor": 0.2, "Johor": 0.2, "Pulau Pinang": 0.2, "Sabah": 0.2, "Kuala Lumpur": 0.2},
+  "gender": {"female": 0.5, "male": 0.5}
+}

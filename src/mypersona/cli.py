@@ -20,9 +20,12 @@ def main(argv=None):
     ap.add_argument("command", choices=["check"], help="validate a .jsonl of personas")
     ap.add_argument("file")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too (default: errors only)")
+    ap.add_argument("--distribution", help="expected distribution JSON: {\"state\": {state: prop}, \"gender\": {g: prop}} — exit 1 if drift > tolerance")
+    ap.add_argument("--tolerance", type=float, default=0.1)
     args = ap.parse_args(argv)
 
     total = errors = warnings = 0
+    exit_code_flag = False
     states = Counter(); genders = Counter(); age_buckets = Counter()
     bad = 0
     for lineno, p in load(args.file):
@@ -44,10 +47,19 @@ def main(argv=None):
     print(f"records: {total} · with errors: {bad} · error count: {errors} · warnings: {warnings}")
     print(f"states:    {dict(states.most_common())}")
     print(f"genders:   {dict(genders.most_common())}")
-    if total and bad == 0:
-        print("verdict: PASS")
-    exit_code = 1 if (bad or (args.strict and warnings)) else 0
-    sys.exit(exit_code)
+    drift = False
+    if args.distribution:
+        from .distribution import chi_square_ok
+        expected = json.load(open(args.distribution))
+        for field in ("state", "gender"):
+            observed = (states if field == "state" else genders)
+            ok, msg = chi_square_ok(observed, expected.get(field, {}), total, args.tolerance)
+            print(f"distribution[{field}]: {'PASS' if ok else 'DRIFT'} — {msg}")
+            if not ok:
+                drift = True
+    verdict = "PASS" if (bad == 0 and not drift) else "FAIL"
+    print(f"verdict: {verdict}" + (" (distribution drift)" if drift and bad == 0 else ""))
+    sys.exit(1 if (bad or (args.strict and warnings) or drift) else 0)
 
 if __name__ == "__main__":
     main()
