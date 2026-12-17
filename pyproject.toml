@@ -1,0 +1,14 @@
+[project]
+name = "mypersona"
+version = "0.1.0"
+description = "Validate Malaysian synthetic personas: NRIC, postcode/state, phone, banks, distribution report. Stdlib only."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Jiayue Tan", email = "jiayue1030@gmail.com" }]
+[project.scripts]
+mypersona = "mypersona.cli:main"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]

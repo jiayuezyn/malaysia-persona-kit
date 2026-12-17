@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MY persona",
+  "type": "object",
+  "required": ["name", "nric", "gender", "state", "postcode", "phone", "bank"],
+  "properties": {
+    "name":     { "type": "string", "minLength": 2 },
+    "nric":     { "type": "string", "pattern": "^\\d{6}-\\d{2}-\\d{4}$", "description": "YYMMDD-PS-####G" },
+    "gender":   { "enum": ["male", "female"] },
+    "state":    { "enum": ["Johor","Kedah","Kelantan","Melaka","Negeri Sembilan","Pahang","Pulau Pinang","Perak","Perlis","Selangor","Terengganu","Sabah","Sarawak","Kuala Lumpur","Labuan","Putrajaya"] },
+    "postcode": { "type": "string", "pattern": "^\\d{5}$" },
+    "phone":    { "type": "string", "description": "MY mobile 01x-xxxxxxx or landline 0x-xxxxxxxx" },
+    "bank":     { "type": "string", "description": "BNM licensed consumer bank" },
+    "age_band": { "type": "string" }
+  },
+  "additionalProperties": true
+}

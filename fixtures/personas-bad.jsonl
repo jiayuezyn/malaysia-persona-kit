@@ -1,0 +1,7 @@
+{"name": "Test User", "nric": "950310-99-1234", "gender": "female", "state": "Selangor", "postcode": "40450", "phone": "012-3456789", "bank": "Maybank"}
+{"name": "Wrong Date", "nric": "951332-10-1234", "gender": "male", "state": "Selangor", "postcode": "40450", "phone": "012-3456789", "bank": "Maybank"}
+{"name": "Parity Clash", "nric": "950310-10-1233", "gender": "female", "state": "Selangor", "postcode": "40450", "phone": "012-3456789", "bank": "Maybank"}
+{"name": "Postcode Clash", "nric": "950310-10-1235", "gender": "male", "state": "Johor", "postcode": "40450", "phone": "012-3456789", "bank": "Maybank"}
+{"name": "Foreign Bank", "nric": "950310-10-1236", "gender": "male", "state": "Selangor", "postcode": "40450", "phone": "012-3456789", "bank": "Chase Bank"}
+{"name": "Bad Phone", "nric": "950310-10-1237", "gender": "male", "state": "Selangor", "postcode": "40450", "phone": "123-45", "bank": "Maybank"}
+{"name": "", "nric": "950310-10-1238", "gender": "male", "state": "Selangor", "postcode": "40450", "phone": "012-3456789", "bank": "Maybank"}
