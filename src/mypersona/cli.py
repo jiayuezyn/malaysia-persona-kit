@@ -25,8 +25,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     total = errors = warnings = 0
-    exit_code_flag = False
-    states = Counter(); genders = Counter(); age_buckets = Counter()
+    states = Counter(); genders = Counter()
     bad = 0
     for lineno, p in load(args.file):
         if "__parse_error__" in p:

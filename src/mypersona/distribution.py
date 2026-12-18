@@ -3,10 +3,10 @@ requested distribution (within a tolerance). Statistical, stdlib only."""
 import math
 
 def chi_square_ok(observed: dict, expected: dict, total: int, tolerance: float = 0.1):
-    """Expected values as proportions (sum to 1). Fails if any observed share
-    drifts more than `tolerance` from expected, or if chi-square p-value
-    approximation (Wilson–Hilferty on 1 df per category) would reject at 0.05.
-    Kept simple: max-share drift + a crude chi-square sum."""
+    """Expected values as proportions (sum to 1). Two honest checks: no category's
+    observed share may drift more than `tolerance` from expected, and a crude
+    chi-square sum must stay under the 0.05 critical value for df = k-1.
+    (A proper p-value approximation is deliberately not implemented.)"""
     if total == 0:
         return False, "no records"
     chi = 0.0
